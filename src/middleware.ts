@@ -23,7 +23,7 @@ function translateMetadata(value: string, language: "en" | "ja") {
 export const onRequest = defineMiddleware(async ({ url }, next) => {
   const language = /^\/xutai-design\/(en|ja)(?:\/|$)/.exec(url.pathname)?.[1] as "en" | "ja" | undefined;
   const response = await next();
-  if (!language || !/^\/xutai-design\/(?:en|ja)\/(?:|services\/|cooperation\/|about\/|experience\/|contact\/|shopping-guide\/)$/i.test(url.pathname) || !response.headers.get("content-type")?.includes("text/html")) return response;
+  if (!language || !/^\/xutai-design\/(?:en|ja)\/(?:|services\/|cooperation\/|about\/|experience\/|contact\/)$/i.test(url.pathname) || !response.headers.get("content-type")?.includes("text/html")) return response;
   let html = await response.text();
   html = html.replace(/>([^<>]+)</g, (_match, value: string) => `>${translate(value, language)}<`);
   html = html.replace(/<title>([^<]*)<\/title>/g, (_match, value: string) => `<title>${translateMetadata(value, language)}</title>`);
