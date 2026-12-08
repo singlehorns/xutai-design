@@ -1,0 +1,1421 @@
+{
+  "cases": [
+    {
+      "source": "wordpress",
+      "id": "wordpress:aaaaaa",
+      "slug": "aaaaaa",
+      "title": "VELORIA 鑽戒官網",
+      "shortTitle": "VELORIA 鑽戒官網",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/0d4e09bcf36fb7e51b74238d.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "brand",
+          "label": "品牌與視覺"
+        },
+        {
+          "key": "形象網站",
+          "label": "形象網站"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/0d4e09bcf36fb7e51b74238d.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": {
+        "href": "https://www.veloria.com.tw/",
+        "label": "前往網站"
+      },
+      "featured": true,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "web"
+      ],
+      "contentStatus": "complete",
+      "clientName": "veloria",
+      "year": "2026",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:auroraseiki-官網",
+      "slug": "auroraseiki-官網",
+      "title": "auroraseiki 官網",
+      "shortTitle": "auroraseiki 官網",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/fdcd76b45cfa071768ad7dfe.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "brand",
+          "label": "品牌與視覺"
+        },
+        {
+          "key": "形象網站",
+          "label": "形象網站"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/fdcd76b45cfa071768ad7dfe.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": {
+        "href": "https://www.auroraseiki.com/",
+        "label": "auroraseiki"
+      },
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "web"
+      ],
+      "contentStatus": "complete",
+      "clientName": "吉光精機",
+      "year": "2024",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:dream-shop衣飾店品牌",
+      "slug": "dream-shop衣飾店品牌",
+      "title": "Dream shop衣飾店品牌",
+      "shortTitle": "Dream shop衣飾店品牌",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/a8f8193647fa669dcdbd0907.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "brand",
+          "label": "品牌與視覺"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/a8f8193647fa669dcdbd0907.jpg",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": null,
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "print"
+      ],
+      "contentStatus": "complete",
+      "clientName": "夢幻衣著",
+      "year": "2018",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:gm-集美精油官網",
+      "slug": "gm-集美精油官網",
+      "title": "GM 集美精油官網",
+      "shortTitle": "GM 集美精油官網",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/4f254c7337a9b3bf991615f6.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "形象網站",
+          "label": "形象網站"
+        },
+        {
+          "key": "網頁視覺設計",
+          "label": "網頁視覺設計"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/4f254c7337a9b3bf991615f6.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": {
+        "href": "https://gmaxbio.com/",
+        "label": "前往網站"
+      },
+      "featured": true,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "web"
+      ],
+      "contentStatus": "complete",
+      "clientName": "集美生技",
+      "year": "2023",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:hebe-晨耀企業",
+      "slug": "hebe-晨耀企業",
+      "title": "HEBE 晨耀企業",
+      "shortTitle": "HEBE 晨耀企業",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/9262dceb4e3542947e40ff3e.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "brand",
+          "label": "品牌與視覺"
+        },
+        {
+          "key": "wordpress",
+          "label": "WORDPRESS"
+        },
+        {
+          "key": "形象視覺",
+          "label": "形象視覺"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/3c9d91058fa53cea5665b2ce.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": null,
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [],
+      "contentStatus": "complete",
+      "clientName": "晨耀企業",
+      "year": "2023",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:wsbc-u15亞洲青少棒錦標賽",
+      "slug": "wsbc-u15亞洲青少棒錦標賽",
+      "title": "WSBC U15亞洲青少棒錦標賽",
+      "shortTitle": "WSBC U15亞洲青少棒錦標賽",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/d3c4580e287affcb0a7acb3e.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "網頁視覺設計",
+          "label": "網頁視覺設計"
+        },
+        {
+          "key": "活動頁面",
+          "label": "活動頁面"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/d3c4580e287affcb0a7acb3e.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": {
+        "href": "https://singlehorns.github.io/u15-baseball-site/",
+        "label": "前往網站"
+      },
+      "featured": true,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "web"
+      ],
+      "contentStatus": "complete",
+      "clientName": "U15 WBSC",
+      "year": "2025",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:久發網工作室-保健品牌發想保健包裝印刷",
+      "slug": "久發網工作室-保健品牌發想保健包裝印刷",
+      "title": "久發網工作室｜保健品牌發想+保健包裝印刷",
+      "shortTitle": "久發網工作室｜保健品牌發想+保健包裝印刷",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/e96f73daeb5b404506decb3e.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/69185c3fd86eec38734fdd69.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/0374974f8dae1dcca0c00297.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/e7f14b5bd3460170f5018602.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/146ad8457c38cb027d994715.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "brand",
+          "label": "品牌與視覺"
+        },
+        {
+          "key": "print",
+          "label": "印刷與輸出"
+        },
+        {
+          "key": "形象視覺",
+          "label": "形象視覺"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/73d8490083eedd45b14ed123.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": null,
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "print"
+      ],
+      "contentStatus": "complete",
+      "clientName": "久發網工作室",
+      "year": "2025",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:久發網工作室-選舉視覺與宣傳周邊製作",
+      "slug": "久發網工作室-選舉視覺與宣傳周邊製作",
+      "title": "久發網工作室｜選舉視覺與宣傳周邊製作",
+      "shortTitle": "久發網工作室｜選舉視覺與宣傳周邊製作",
+      "summary": "協助久發網工作室進行選舉宣傳周邊的視覺設計與印刷製作，涵蓋候選人宣傳背心、活動貼紙、文宣品及相關周邊應用。依據不同候選人及宣傳需求，進行文字編排、色彩搭配與視覺延伸，整合各類印刷材質及製作方式，呈現具有辨識度與實用性的選舉宣傳品。\r\n\r\n作品分類：\r\n\r\n選舉背心與服飾周邊｜候選人背心、文字編排、配色設計及熱轉印應用\r\n\r\n選舉宣傳貼紙｜候選人姓名貼紙、送禮貼紙、宣傳標籤及燙金應用\r\n\r\n選舉文宣與平面設計｜候選人宣傳素材、文宣版面及相關印刷品\r\n\r\n選舉視覺延伸應用｜不同配色版本、版型設計及系列化周邊\r\n\r\n印刷成品與實際應用｜印刷輸出成品、材質細節及實際使用照片",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/3ded1b0c11efa8a84bc0a576.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/66b82ad8a7a2b9b945b4f5c6.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/d62193d2259b5d5fb49df734.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/05ae8cdb5e0ab9b4d3f31f75.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "brand",
+          "label": "品牌與視覺"
+        },
+        {
+          "key": "print",
+          "label": "印刷與輸出"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/3ded1b0c11efa8a84bc0a576.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": null,
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "event",
+        "print"
+      ],
+      "contentStatus": "complete",
+      "clientName": "久發網工作室",
+      "year": "2026",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:久發網資訊工會",
+      "slug": "久發網資訊工會",
+      "title": "久發網工作室｜資訊網頁",
+      "shortTitle": "久發網工作室｜資訊網頁",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/cb3e7969464d7dff222b6a6f.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "brand",
+          "label": "品牌與視覺"
+        },
+        {
+          "key": "形象網站",
+          "label": "形象網站"
+        },
+        {
+          "key": "網頁視覺設計",
+          "label": "網頁視覺設計"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/cb3e7969464d7dff222b6a6f.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": {
+        "href": "https://singlehorns.github.io/information-union-website/",
+        "label": "前往網站"
+      },
+      "featured": true,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "web"
+      ],
+      "contentStatus": "complete",
+      "clientName": "久發網",
+      "year": "2025",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:亞墨金珠寶",
+      "slug": "亞墨金珠寶",
+      "title": "亞墨金珠寶｜wordrpess網站",
+      "shortTitle": "亞墨金珠寶｜wordrpess網站",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/555e5167b4b0f07abfb74b79.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "brand",
+          "label": "品牌與視覺"
+        },
+        {
+          "key": "形象網站",
+          "label": "形象網站"
+        },
+        {
+          "key": "wordpress",
+          "label": "WORDPRESS"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/555e5167b4b0f07abfb74b79.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": {
+        "href": "https://yamojin.com/",
+        "label": "前往網站"
+      },
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "web"
+      ],
+      "contentStatus": "complete",
+      "clientName": "yamojin",
+      "year": "2023",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:保健食品品牌設計",
+      "slug": "保健食品品牌設計",
+      "title": "久發網工作室｜保健品牌視覺與多元印刷應用",
+      "shortTitle": "久發網工作室｜保健品牌視覺與多元印刷應用",
+      "summary": "2025 年承接資訊職業工會保健食品品牌視覺設計專案，負責品牌 LOGO 設計及產品包裝延伸，依據產品定位與品牌形象，規劃一致的視覺風格，將品牌識別應用於產品包裝與相關印刷品，建立具辨識度及整體性的品牌視覺呈現。\r\n\r\n作品分類：\r\n\r\n品牌 LOGO 與識別設計｜品牌標誌、標準色彩、LOGO 應用及視覺元素\r\n\r\n保健食品包裝設計｜產品外盒、包裝版面及產品標示設計\r\n\r\n系列產品視覺延伸｜不同品項的包裝設計、色彩區分及系列化呈現\r\n\r\n品牌周邊印刷應用｜產品標籤、貼紙及其他實際製作的品牌印刷品\r\n\r\n包裝成品與應用展示｜產品包裝模擬圖、印刷成品及實際展示照片",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/c72d06bb065f45bc03b42804.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/f58df309c9a28d9dff8116ec.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/d6a98352e9cb7c7fa185d230.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/df21243be84c3bca63d9dd62.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "brand",
+          "label": "品牌與視覺"
+        },
+        {
+          "key": "print",
+          "label": "印刷與輸出"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/316313673098a3e90d49209d.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": null,
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "print"
+      ],
+      "contentStatus": "complete",
+      "clientName": "久發網工作室",
+      "year": "2025",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:典陸教育dm",
+      "slug": "典陸教育dm",
+      "title": "典陸教育DM",
+      "shortTitle": "典陸教育DM",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/3b225e3c5a8d08d7c1a4adb0.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/8c33ea4388182a2ef6617a26.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/964d9d9306661d7f1dbabdcd.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "print",
+          "label": "印刷與輸出"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/5e154f4235ebc6499e94c0c2.jpg",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": null,
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "print"
+      ],
+      "contentStatus": "complete",
+      "clientName": "典陸教育",
+      "year": "2021",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:動物流浪之家",
+      "slug": "動物流浪之家",
+      "title": "動物流浪之家",
+      "shortTitle": "動物流浪之家",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/6031f2574674ac3b48c30726.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "brand",
+          "label": "品牌與視覺"
+        },
+        {
+          "key": "網頁視覺設計",
+          "label": "網頁視覺設計"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/6031f2574674ac3b48c30726.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": {
+        "href": "https://singlehorns.github.io/animal-home/",
+        "label": "前往網站"
+      },
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "web"
+      ],
+      "contentStatus": "complete",
+      "clientName": "動物流浪之家",
+      "year": "2026",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:南台育成中心平面設計",
+      "slug": "南台育成中心平面設計",
+      "title": "南台育成中心平面設計",
+      "shortTitle": "南台育成中心平面設計",
+      "summary": "",
+      "contentHtml": "",
+      "categoryTerms": [
+        {
+          "key": "brand",
+          "label": "品牌與視覺"
+        },
+        {
+          "key": "print",
+          "label": "印刷與輸出"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/5f10f34f25e69d743aa172f4.jpg",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": null,
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "print"
+      ],
+      "contentStatus": "complete",
+      "clientName": "南台育成中心",
+      "year": "2016",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:南科育成中心周邊",
+      "slug": "南科育成中心周邊",
+      "title": "南科育成中心｜空間視覺設計與輸出製作",
+      "shortTitle": "南科育成中心｜空間視覺設計與輸出製作",
+      "summary": "協助南科育成中心進行公共空間視覺規劃與印刷製作，包含大廳形象布條、電梯識別及宣傳海報等，依據不同空間需求整合視覺呈現與實體輸出。\r\n\r\n作品分類：\r\n\r\n大廳空間視覺｜形象布條、空間宣傳設計\r\n\r\n電梯識別設計｜電梯識別、樓層及空間指示\r\n\r\n宣傳海報設計｜活動海報、公告宣傳品",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/ada77a0c7045a1949f586e7f.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "print",
+          "label": "印刷與輸出"
+        },
+        {
+          "key": "形象視覺",
+          "label": "形象視覺"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/db4fc7fabffb1824bac4dd56.jpg",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": {
+        "href": "https://www.youtube.com/watch?v=15rZzAcIu84",
+        "label": "相關影片"
+      },
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "event",
+        "print"
+      ],
+      "contentStatus": "complete",
+      "clientName": "南科育成中心",
+      "year": "2024",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:南臺育成中心-活動視覺整合與延伸設計",
+      "slug": "南臺育成中心-活動視覺整合與延伸設計",
+      "title": "南臺育成中心｜活動視覺整合與延伸設計",
+      "shortTitle": "南臺育成中心｜活動視覺整合與延伸設計",
+      "summary": "擔任南臺育成中心活動視覺美工，負責各類校園活動、競賽及中心宣傳視覺設計，涵蓋學生產品海報、競賽主視覺延伸、講座宣傳、中心識別及空間布條等，整合多元活動需求與不同形式的視覺應用。\r\n\r\n作品分類：\r\n\r\n校園競賽視覺延伸｜競賽桌牌、競賽公版、公告指示牌及主視覺延伸設計\r\n\r\n活動與講座宣傳｜中心活動海報、演講海報及相關宣傳設計\r\n\r\n學生產品展示｜學生產品海報、產品介紹及成果展示設計\r\n\r\n中心識別與形象｜育成中心識別、形象視覺及相關應用設計\r\n\r\n空間視覺與輸出｜藝創中心布條、活動布條及空間印刷製作",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/9d073ea9897e7f62774a07b4.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/c5dbcc061db61209ad99fd19.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "brand",
+          "label": "品牌與視覺"
+        },
+        {
+          "key": "print",
+          "label": "印刷與輸出"
+        },
+        {
+          "key": "形象視覺",
+          "label": "形象視覺"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/9d073ea9897e7f62774a07b4.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": null,
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "event",
+        "print"
+      ],
+      "contentStatus": "complete",
+      "clientName": "南台育成中心",
+      "year": "2016",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:印象行-數位影印網頁",
+      "slug": "印象行-數位影印網頁",
+      "title": "印象行｜數位影印網頁",
+      "shortTitle": "印象行｜數位影印網頁",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/8644de5eed965de67118d047.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "形象網站",
+          "label": "形象網站"
+        },
+        {
+          "key": "網頁視覺設計",
+          "label": "網頁視覺設計"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/8644de5eed965de67118d047.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": {
+        "href": "https://singlehorns.github.io/imagecopy/",
+        "label": "前往網站"
+      },
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "web"
+      ],
+      "contentStatus": "complete",
+      "clientName": "印象行",
+      "year": "2026",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:台灣創新博覽會產品三折頁",
+      "slug": "台灣創新博覽會產品三折頁",
+      "title": "台灣創新博覽會產品三折頁",
+      "shortTitle": "台灣創新博覽會產品三折頁",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/918749799df46e0e37809c2b.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "print",
+          "label": "印刷與輸出"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/eb6e8ff78269a1c241cc5565.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": null,
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "print"
+      ],
+      "contentStatus": "complete",
+      "clientName": "高雄科技大學",
+      "year": "2026",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:和牛活動周邊視覺",
+      "slug": "和牛活動周邊視覺",
+      "title": "和牛活動周邊視覺",
+      "shortTitle": "和牛活動周邊視覺",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/9fc44c21f57304611e315ec3.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/cc12ab760cc298f0a095cae2.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/786252d030f031e0140db1e3.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/ac9b7240b8d50b328001e982.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "print",
+          "label": "印刷與輸出"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/9fc44c21f57304611e315ec3.jpg",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": null,
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "print"
+      ],
+      "contentStatus": "complete",
+      "clientName": "瑪莉洋房",
+      "year": "2017",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:嘉義良昌冊店展覽行銷-梅山瑞峰茶香",
+      "slug": "嘉義良昌冊店展覽行銷-梅山瑞峰茶香",
+      "title": "梅山瑞峰茶香｜展覽空間規劃與視覺製作",
+      "shortTitle": "梅山瑞峰茶香｜展覽空間規劃與視覺製作",
+      "summary": "協助梅山瑞峰茶香展覽進行場地佈置規劃、展場視覺配置及周邊印刷品製作，依據展覽主題與場域需求，整合空間規劃及視覺應用，呈現完整的展覽氛圍。\r\n\r\n作品分類：\r\n\r\n展場空間規劃｜展覽動線、場地配置、佈置規劃\r\n\r\n展覽視覺設計｜展場主題視覺、展示區設計\r\n\r\n展覽周邊製作｜展覽所需印刷品、展示物及相關輸出\r\n\r\n展場實際呈現｜現場佈置、完工展示照片",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/b02bd50aa2de9945f339fec3.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "print",
+          "label": "印刷與輸出"
+        },
+        {
+          "key": "形象視覺",
+          "label": "形象視覺"
+        },
+        {
+          "key": "展覽場佈",
+          "label": "展覽場佈"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/b02bd50aa2de9945f339fec3.jpg",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": null,
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "event",
+        "print"
+      ],
+      "contentStatus": "complete",
+      "clientName": "梅山瑞峰",
+      "year": "2023",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:天空之城-黃金之殿主題ui",
+      "slug": "天空之城-黃金之殿主題ui",
+      "title": "天空之城 黃金之殿主題UI",
+      "shortTitle": "天空之城 黃金之殿主題UI",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/929743ad33bd58e890ae5501.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "icon",
+          "label": "ICON"
+        },
+        {
+          "key": "網頁視覺設計",
+          "label": "網頁視覺設計"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/929743ad33bd58e890ae5501.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": null,
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "web"
+      ],
+      "contentStatus": "complete",
+      "clientName": "久發網工作室",
+      "year": "2025",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:好在麵包店-品牌周邊印刷製作",
+      "slug": "好在麵包店-品牌周邊印刷製作",
+      "title": "好+在麵包店｜品牌周邊印刷製作",
+      "shortTitle": "好+在麵包店｜品牌周邊印刷製作",
+      "summary": "協助好+在麵包店製作品牌相關周邊印刷品，依據店家營運及商品推廣需求，進行印刷規劃與實體製作，將品牌視覺延伸應用於不同印刷品。\r\n\r\n作品分類：\r\n\r\n商品包裝與標籤｜產品貼紙、包裝及標示類印刷品\r\n\r\n印刷成品展示｜各類印刷實品及使用情境",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/22c8ab63e18c14bfe957e04a.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "print",
+          "label": "印刷與輸出"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/22c8ab63e18c14bfe957e04a.jpg",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": null,
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "print"
+      ],
+      "contentStatus": "complete",
+      "clientName": "好+在",
+      "year": "2026",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:建教生-勞動人權勞動權益-app",
+      "slug": "建教生-勞動人權勞動權益-app",
+      "title": "建教生-勞動人權勞動權益 app",
+      "shortTitle": "建教生-勞動人權勞動權益 app",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/539d087c4cbd20bae240f546.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "webapp製作",
+          "label": "WEBAPP製作"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/539d087c4cbd20bae240f546.jpg",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": null,
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "web"
+      ],
+      "contentStatus": "complete",
+      "clientName": "國立臺南高級商業職業學校",
+      "year": "2022",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:棒球癮tv-小聯盟-yt頻道經營",
+      "slug": "棒球癮tv-小聯盟-yt頻道經營",
+      "title": "棒球癮tv-小聯盟｜YT頻道經營",
+      "shortTitle": "棒球癮tv-小聯盟｜YT頻道經營",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/36c0b2e4357fd08a0299b394.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "後台管理",
+          "label": "後台管理"
+        },
+        {
+          "key": "社群經營",
+          "label": "社群經營"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/36c0b2e4357fd08a0299b394.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": {
+        "href": "https://www.youtube.com/@Milbtaiwan",
+        "label": "前往網站"
+      },
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "social"
+      ],
+      "contentStatus": "complete",
+      "clientName": "棒球癮tv-小聯盟",
+      "year": "2023",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:珠心學苑活動報名頁後台管理",
+      "slug": "珠心學苑活動報名頁後台管理",
+      "title": "珠心學苑活動報名頁+後台管理",
+      "shortTitle": "珠心學苑活動報名頁+後台管理",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/d03cb46d7960bf70fa4da862.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "後台管理",
+          "label": "後台管理"
+        },
+        {
+          "key": "活動頁面",
+          "label": "活動頁面"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/d03cb46d7960bf70fa4da862.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": {
+        "href": "https://singlehorns.github.io/yaosheng-education-demo/ailead-demo.html",
+        "label": "前往網站"
+      },
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "web"
+      ],
+      "contentStatus": "complete",
+      "clientName": "個人練習",
+      "year": "2026",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:監視器紙盒",
+      "slug": "監視器紙盒",
+      "title": "鉅龍監控｜商業周邊設計與印刷製作",
+      "shortTitle": "鉅龍監控｜商業周邊設計與印刷製作",
+      "summary": "協助鉅龍監控製作各類商業周邊印刷品，配合品牌形象及實際業務需求，進行印刷規劃、輸出與實體製作，提升品牌在不同應用上的視覺一致性。\r\n\r\n作品分類：\r\n\r\n品牌形象印刷｜企業識別及品牌周邊印刷品\r\n\r\n產品宣傳製作｜產品介紹及相關宣傳印刷品\r\n\r\n商業應用印刷｜業務推廣與日常營運所需印刷品\r\n\r\n印刷成品展示｜印刷實品、成品細節及應用照片",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/0aabf6f540cdde88c6c4b717.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/605b618ea6b672fe348cbda1.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/dba65a4b65d3534d9961ef37.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/1c40e2aa88312527eaa161ce.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/8c9933deefd6f78504311235.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/5b1690204c3644cfe0b32571.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "brand",
+          "label": "品牌與視覺"
+        },
+        {
+          "key": "print",
+          "label": "印刷與輸出"
+        },
+        {
+          "key": "網頁視覺設計",
+          "label": "網頁視覺設計"
+        },
+        {
+          "key": "紙盒印刷",
+          "label": "紙盒印刷"
+        },
+        {
+          "key": "形象視覺",
+          "label": "形象視覺"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/0aabf6f540cdde88c6c4b717.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": {
+        "href": "https://www.gd-camera.com/about.html",
+        "label": "前往網站"
+      },
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "print"
+      ],
+      "contentStatus": "complete",
+      "clientName": "鉅龍監控",
+      "year": "2023",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:職前訓練課程-招生廣告meta",
+      "slug": "職前訓練課程-招生廣告meta",
+      "title": "職前訓練課程招生｜meta廣告",
+      "shortTitle": "職前訓練課程招生｜meta廣告",
+      "summary": "",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/d1c7f0fb2713aaf40aeaeb57.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<p>11111111111111111111111425425245</p>",
+      "categoryTerms": [
+        {
+          "key": "meta廣告",
+          "label": "META廣告"
+        },
+        {
+          "key": "社群經營",
+          "label": "社群經營"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/d1c7f0fb2713aaf40aeaeb57.png",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": {
+        "href": "https://www.facebook.com/profile.php?id=61587399594193",
+        "label": "前往網站"
+      },
+      "featured": true,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "social"
+      ],
+      "contentStatus": "complete",
+      "clientName": "國立高雄科技大學",
+      "year": "2026",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:鑽之韻-品牌電商視覺與多媒體內容製作",
+      "slug": "鑽之韻-品牌電商視覺與多媒體內容製作",
+      "title": "鑽之韻｜品牌電商視覺與多媒體內容製作",
+      "shortTitle": "鑽之韻｜品牌電商視覺與多媒體內容製作",
+      "summary": "",
+      "contentHtml": "<p>參與鑽之韻品牌之電商視覺與內容製作，負責 Cyberbiz 網站頁面美化、AI 產品渲染與影片生成、社群內容經營，以及品牌實體周邊印刷設計。依據珠寶品牌形象與商品展示需求，整合數位平台與實體應用，將品牌視覺延伸至網站、社群宣傳、商品展示及門市印刷品等多元載體。<br /><br />作品分類：<br /><br />電商網站視覺｜Cyberbiz 首頁、版面美化、商品頁視覺及活動頁設計<br /><br />AI 產品渲染與影片內容｜鑽戒情境渲染、產品展示圖、AI 生成影片及視覺素材<br /><br />社群內容經營｜社群貼文、活動宣傳、商品行銷圖文及品牌內容設計<br /><br />門市周邊印刷製作｜名片、展牌、保固卡、冊子及其他品牌印刷品<br /><br />品牌視覺整合應用｜數位平台與實體印刷之整體視覺延伸與成果展示</p>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/b58dce36452701571a293d0a.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "brand",
+          "label": "品牌與視覺"
+        },
+        {
+          "key": "社群經營",
+          "label": "社群經營"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/b58dce36452701571a293d0a.jpg",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": {
+        "href": "https://www.facebook.com/profile.php?id=61565776509572#",
+        "label": "前往網站"
+      },
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "social",
+        "print"
+      ],
+      "contentStatus": "complete",
+      "clientName": "鑽之韻國際有限公司",
+      "year": "2026",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:集美生技-電商視覺-跨媒介應用",
+      "slug": "集美生技-電商視覺-跨媒介應用",
+      "title": "集美生技｜電商視覺、跨媒介應用",
+      "shortTitle": "集美生技｜電商視覺、跨媒介應用",
+      "summary": "參與集美生技及旗下品牌 FaceSchool 的品牌視覺企劃與多元應用，涵蓋企業網站形象、電商視覺、產品包裝、展覽場佈及活動周邊製作。\r\n\r\n依據企業發展理念與品牌需求，參與視覺方向討論及規劃，將品牌概念轉化為網站形象、展場配置及各類視覺應用。同時負責相關設計執行、外部設計與製作廠商協作，並曾獨立擔任業主與廠商之間的溝通窗口，協調專案需求與執行細節。\r\n\r\n作品分類：\r\n1. 企業網站形象規劃｜品牌理念轉譯、網站視覺架構、頁面設計及視覺素材\r\n2. 展覽視覺與空間配置｜展場佈置構想、展示規劃、展覽周邊及現場執行\r\n3. 品牌包裝與視覺應用｜產品紙盒、包裝視覺、印刷品及品牌延伸應用\r\n4. FaceSchool 電商視覺｜電商 Banner、商品視覺、活動宣傳及行銷素材\r\n5. FaceSchool 產品包裝｜品牌包裝視覺、產品標籤及相關印刷應用\r\n6. 品牌設計協作與執行｜品牌識別更新討論、外部廠商溝通及視覺專案協調",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/1e3081f059dca9c7338e4183.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/77de63e1a25a8cf751dd851c.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "brand",
+          "label": "品牌與視覺"
+        },
+        {
+          "key": "print",
+          "label": "印刷與輸出"
+        },
+        {
+          "key": "網頁視覺設計",
+          "label": "網頁視覺設計"
+        },
+        {
+          "key": "紙盒印刷",
+          "label": "紙盒印刷"
+        },
+        {
+          "key": "形象視覺",
+          "label": "形象視覺"
+        },
+        {
+          "key": "展覽場佈",
+          "label": "展覽場佈"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/77de63e1a25a8cf751dd851c.jpg",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": null,
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "web",
+        "print"
+      ],
+      "contentStatus": "complete",
+      "clientName": "集美生技",
+      "year": "2021",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:高科大-ai-智慧製造-活動視覺與印刷製作",
+      "slug": "高科大-ai-智慧製造-活動視覺與印刷製作",
+      "title": "高科大 AI 智慧製造｜活動視覺與印刷製作",
+      "shortTitle": "高科大 AI 智慧製造｜活動視覺與印刷製作",
+      "summary": "協助高雄科技大學 AI 智慧製造產業人才培訓據點製作演講及活動相關視覺印刷品，包含活動布條、宣傳海報、手拿牌及桌牌等，依據活動需求整合視覺呈現與實體輸出製作。\r\n\r\n作品分類：\r\n\r\n活動宣傳視覺｜演講海報、活動宣傳海報\r\n\r\n活動空間佈置｜活動布條、現場視覺佈置\r\n\r\n活動識別與周邊｜手拿牌、講者桌牌、活動桌牌\r\n\r\n印刷成品展示｜各類印刷成品及活動現場應用",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/0949893ce7f6b02b2b8b1690.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "print",
+          "label": "印刷與輸出"
+        },
+        {
+          "key": "形象視覺",
+          "label": "形象視覺"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/0949893ce7f6b02b2b8b1690.jpg",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": null,
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "event",
+        "social",
+        "print"
+      ],
+      "contentStatus": "complete",
+      "clientName": "高雄科技大學",
+      "year": "2026",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "source": "wordpress",
+      "id": "wordpress:鴻泰資訊-數位介面設計與實體視覺應用",
+      "slug": "鴻泰資訊-數位介面設計與實體視覺應用",
+      "title": "鴻泰資訊｜數位介面設計與實體視覺應用",
+      "shortTitle": "鴻泰資訊｜數位介面設計與實體視覺應用",
+      "summary": "參與鴻泰資訊數位介面與實體設備視覺設計，負責導覽機外觀貼皮設計、網頁視覺美編及前端程式撰寫。結合平面視覺與網頁技術，將設計應用於實體導覽設備及數位平台，兼顧品牌形象、介面呈現與實際使用需求。\r\n\r\n**作品分類：**\r\n1. 導覽機外觀視覺設計｜導覽機貼皮、外觀版面規劃、視覺配置及實體應用\r\n2. 網頁視覺與版面設計｜網站頁面美化、視覺元素、色彩搭配及版面配置\r\n3. 網頁前端開發｜HTML、CSS、JavaScript 等實際使用的前端技術、頁面切版及介面實作\r\n4. 數位介面與實體應用｜導覽設備外觀、網頁介面及整體視覺應用成果",
+      "contentHtml": "<figure class=\"wp-block-image\"><img src=\"/images/portfolio/80b0ea7ca62ca54ab4e264f4.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>\n\n<figure class=\"wp-block-image\"><img src=\"/images/portfolio/63c6ce9b27d96c556ccda7c8.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></figure>",
+      "categoryTerms": [
+        {
+          "key": "網頁視覺設計",
+          "label": "網頁視覺設計"
+        },
+        {
+          "key": "webapp製作",
+          "label": "WEBAPP製作"
+        }
+      ],
+      "coverImage": {
+        "src": "/images/portfolio/80b0ea7ca62ca54ab4e264f4.jpg",
+        "alt": ""
+      },
+      "gallery": [],
+      "relatedLink": {
+        "href": "https://www.htit.com.tw/",
+        "label": "前往網站"
+      },
+      "featured": false,
+      "displayOrder": 0,
+      "serviceIds": [],
+      "serviceGroups": [
+        "web",
+        "event"
+      ],
+      "contentStatus": "complete",
+      "clientName": "鴻泰資訊科技",
+      "year": "2018",
+      "roles": [],
+      "responsibilities": [],
+      "deliverables": [],
+      "solutionIds": [],
+      "tools": [],
+      "technologies": [],
+      "outcomes": []
+    }
+  ],
+  "categories": [
+    {
+      "key": "brand",
+      "label": "品牌與視覺"
+    },
+    {
+      "key": "print",
+      "label": "印刷與輸出"
+    },
+    {
+      "key": "web",
+      "label": "網站"
+    },
+    {
+      "key": "icon",
+      "label": "ICON"
+    },
+    {
+      "key": "形象網站",
+      "label": "形象網站"
+    },
+    {
+      "key": "網頁視覺設計",
+      "label": "網頁視覺設計"
+    },
+    {
+      "key": "wordpress",
+      "label": "WORDPRESS"
+    },
+    {
+      "key": "後台管理",
+      "label": "後台管理"
+    },
+    {
+      "key": "活動頁面",
+      "label": "活動頁面"
+    },
+    {
+      "key": "meta廣告",
+      "label": "META廣告"
+    },
+    {
+      "key": "社群經營",
+      "label": "社群經營"
+    },
+    {
+      "key": "紙盒印刷",
+      "label": "紙盒印刷"
+    },
+    {
+      "key": "形象視覺",
+      "label": "形象視覺"
+    },
+    {
+      "key": "webapp製作",
+      "label": "WEBAPP製作"
+    },
+    {
+      "key": "展覽場佈",
+      "label": "展覽場佈"
+    },
+    {
+      "key": "logo",
+      "label": "logo"
+    }
+  ]
+}
