@@ -1,0 +1,82 @@
+name: Verify static portfolio
+on:
+  push:
+    branches: [migrate/portfolio-static-assets]
+    paths: ['.github/workflows/check-portfolio.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - name: Compare published pages and images
+        run: |
+          python - <<'CHECK'
+          from pathlib import Path
+          from urllib.request import urlopen, Request
+          from urllib.parse import urlsplit, quote, unquote
+          from html.parser import HTMLParser
+          from concurrent.futures import ThreadPoolExecutor
+          from hashlib import sha256
+          import json, os, re
+          root = 'https://singlehorns.github.io/xutai-design'
+          base = '/xutai-design'
+          public = os.environ.get('VERIFY_PUBLIC') == '1'
+          def get(url):
+              return urlopen(Request(url, headers={'Cache-Control':'no-cache'}),timeout=40).read()
+          class Page(HTMLParser):
+              def __init__(self,markup):
+                  super().__init__()
+                  self.main = False
+                  self.text = []
+                  self.images = []
+                  self.works = set()
+                  self.feed(markup)
+              def handle_starttag(self,tag,attrs):
+                  attrs=dict(attrs)
+                  if tag=='main': self.main=True
+                  if self.main and tag=='img': self.images.append(attrs['src'])
+                  if self.main and tag=='a':
+                      path=unquote(urlsplit(attrs.get('href','')).path)
+                      match=re.fullmatch(base+r'/works/([^/]+)/?',path)
+                      if match: self.works.add(match[1])
+              def handle_endtag(self,tag):
+                  if tag=='main': self.main=False
+              def handle_data(self,data):
+                  if self.main: self.text.extend(data.split())
+          data=json.loads(Path('src/data/portfolio.json').read_text())
+          slugs={w['slug'] for w in data['cases']}
+          assert len(slugs)==31
+          def load(path):
+              page=get(root+quote(path,safe='/')+'?verify='+os.environ['GITHUB_SHA']) if public else (Path('dist') / path.strip('/') / 'index.html').read_bytes()
+              assert b'cloudwaysapps.com' not in page, path
+              return Page(page.decode())
+          assert load('/works/').works==slugs
+          def check(slug):
+              path='/works/'+slug+'/'
+              new=load(path)
+              assert new.text and new.images, slug
+              if not public:
+                  old=Page(get(root+quote(path,safe='/')).decode())
+                  assert old.text==new.text, 'Published text differs: '+slug
+                  assert len(old.images)==len(new.images), slug
+              for i,img in enumerate(new.images):
+                  assert img.startswith(base+'/images/portfolio/'),img
+                  file=Path('public')/img.removeprefix(base+'/')
+                  expected=file.read_bytes()
+                  if public:
+                      actual=get('https://singlehorns.github.io'+img)
+                  else:
+                      actual=get(old.images[i])
+                  assert sha256(actual).digest()==sha256(expected).digest(),slug
+              return len(new.images)
+          with ThreadPoolExecutor(max_workers=5) as pool:
+              counts=list(pool.map(check, sorted(slugs)))
+          print('Verified 31 published routes, text and image coverage;',sum(counts),'displayed images. Mode:', 'live' if public else 'comparison to current live site')
+          CHECK
