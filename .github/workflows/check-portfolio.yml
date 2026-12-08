@@ -1,4 +1,4 @@
-name: Verify static portfolio
+name: Verify live GitHub Pages portfolio
 on:
   push:
     branches: [migrate/portfolio-static-assets]
@@ -15,7 +15,16 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm run build
-      - name: Compare published pages and images
+      - name: Wait for the migrated Pages release
+        run: |
+          for attempt in {1..60}; do
+            if curl -fsSL --max-time 20 "https://singlehorns.github.io/xutai-design/works/?release=$GITHUB_SHA-$attempt" -o /tmp/portfolio-index && grep -q '/images/portfolio/' /tmp/portfolio-index && ! grep -q 'cloudwaysapps.com' /tmp/portfolio-index; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - name: Compare live text and original media bytes
+        env:
+          VERIFY_PUBLIC: '1'
         run: |
           python - <<'CHECK'
           from pathlib import Path
@@ -62,6 +71,9 @@ jobs:
               path='/works/'+slug+'/'
               new=load(path)
               assert new.text and new.images, slug
+              if public:
+                  build=Page((Path('dist') / path.strip('/') / 'index.html').read_text())
+                  assert new.text==build.text and new.images==build.images, slug
               if not public:
                   old=Page(get(root+quote(path,safe='/')).decode())
                   assert old.text==new.text, 'Published text differs: '+slug
