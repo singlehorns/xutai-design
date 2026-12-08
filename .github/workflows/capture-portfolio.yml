@@ -1,0 +1,65 @@
+name: Capture portfolio into migration branch
+on:
+  push:
+    branches: [migrate/portfolio-static-assets]
+    paths: ['.github/workflows/capture-portfolio.yml']
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Download published catalog and media
+        env:
+          WORDPRESS_URL: ${{ vars.WORDPRESS_URL }}
+        run: |
+          node --input-type=module <<'CAPTURE'
+          import { loadWordPressCatalog } from './src/data/wordpress-source.ts';
+          import { mkdir, writeFile } from 'node:fs/promises';
+          import { createHash } from 'node:crypto';
+          import assert from 'node:assert/strict';
+          const host = 'wordpress-1667820-6687705.cloudwaysapps.com';
+          const catalog = await loadWordPressCatalog(process.env.WORDPRESS_URL || ('https://' + host + '/?rest_route=/'));
+          assert.equal(catalog.cases.length, 31);
+          const files = new Map();
+          const directory = '/images/portfolio';
+          await mkdir('public' + directory, { recursive: true });
+          async function saveImage(url) {
+            if (files.has(url)) return files.get(url);
+            const source = new URL(url);
+            assert.equal(source.hostname,host);
+            assert.equal(source.protocol,'https:');
+            const res = await fetch(source,{signal:AbortSignal.timeout(60000)});
+            assert.ok(res.ok,'Image download failed: ' + res.status);
+            const bytes = Buffer.from(await res.arrayBuffer());
+            const type = res.headers.get('content-type').split(';')[0];
+            const ext = {'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif'}[type];
+            assert.ok(ext && bytes.length, 'Invalid media: ' + type);
+            const path = directory + '/' + createHash('sha256').update(bytes).digest('hex').slice(0,24) + '.' + ext;
+            await writeFile('public' + path,bytes);
+            files.set(url,path);
+            return path;
+          }
+          for(const work of catalog.cases){
+            if(work.coverImage) work.coverImage.src = await saveImage(work.coverImage.src);
+            for(const match of [...work.contentHtml.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)]){
+              const src = match[1];
+              const path = await saveImage(src.replaceAll('&amp;','&'));
+              work.contentHtml = work.contentHtml.replaceAll(src,path);
+            }
+          }
+          assert.equal(files.size,60);
+          assert.ok(!JSON.stringify(catalog).includes(host),'Unexpected remaining Cloudways URL');
+          await writeFile('src/data/portfolio.json', JSON.stringify(catalog,null,2)+'\n');
+          console.log('Captured',catalog.cases.length,'works and',files.size,'image URLs');
+          CAPTURE
+      - name: Save captured assets
+        run: |
+          git add -- public/images/portfolio src/data/portfolio.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Archive 31 portfolio works and their original media'
+          git push origin HEAD:refs/heads/migrate/portfolio-static-assets
