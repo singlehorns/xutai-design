@@ -110,7 +110,7 @@ jobs:
               for n in d.xpath('//title'):n.text={'index':'善策整合行銷','about':'關於善策','service':'服務項目'}[name]
               if name=='index':
                   # Keep saved hash links working.
-                  e=etree.Element('script');e.text="const route=location.hash.slice(1).split('/')[0];if(['cases','case','contact'].includes(route))location.replace('gallery.html'+location.hash);if(['about','service'].includes(route))location.replace(route+'.html');";d.find('head').insert(0,e)
+                  e=etree.Element('script');e.text="function followRoute(){const route=location.hash.slice(1).split('/')[0];if(['cases','case','contact'].includes(route))location.replace('gallery.html'+location.hash);if(['about','service'].includes(route))location.replace(route+'.html');}window.addEventListener('hashchange',followRoute);followRoute();";d.find('head').insert(0,e)
               for src in ['content.js','theme-content.js']:
                   e=etree.SubElement(d.find('body'),'script',src=src);e.text=''
               (root/dest).write_bytes(html.tostring(d,encoding='utf-8',doctype='<!doctype html>'))
