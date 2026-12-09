@@ -1,0 +1,1 @@
+window.albumData = [{"image": "大圖施作-1.jpg", "terms": [7], "page": "album-144.html"}, {"image": "大圖施作-1.png", "terms": [7], "page": "album-143.html"}];
