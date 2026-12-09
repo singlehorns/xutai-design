@@ -38,6 +38,7 @@ jobs:
                       time.sleep(attempt+1)
           def path_for(u):
               path=unquote(urlsplit(u).path)
+              if urlsplit(u).netloc=='fonts.googleapis.com':return 'theme/vendor/raleway.css'
               if '/themes/tingtheme/images/' in path and (root/'images'/Path(path).name).is_file():
                   return 'images/'+Path(path).name
               if '/themes/tingtheme/' in path:return 'theme/'+path.split('/themes/tingtheme/')[1]
@@ -80,7 +81,7 @@ jobs:
                   src=node.get('src',''); body=node.text or ''
                   if (src and ('/themes/tingtheme/js/' in src or '/wp-includes/js/' in src)) or '.bannerImg' in body:continue
                   node.drop_tree()
-              for n in d.xpath('//comment()'):n.getparent().remove(n)
+              for n in d.xpath('.//comment()'):n.getparent().remove(n)
               for a in d.xpath('//a[@href]'):
                   href=a.get('href');parsed=urlsplit(urljoin(url,href))
                   if parsed.netloc==host:
