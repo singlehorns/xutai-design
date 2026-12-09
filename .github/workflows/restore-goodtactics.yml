@@ -56,7 +56,7 @@ jobs:
                       if u in cache: resp=cache[u]
                       else:resp='fetch'
                   if resp=='fetch':
-                      resp=fetch(u)
+                      resp=fetch('https://cdn.jsdelivr.net/npm/simple-icons@11/icons/'+('line' if 'LINE_logo' in u else 'facebook')+'.svg') if urlsplit(u).netloc=='upload.wikimedia.org' else fetch(u)
                       with guard:cache[u]=resp
                   if resp is None:
                       miss.add(u)
@@ -65,6 +65,7 @@ jobs:
                   if out.endswith('.css') or 'text/css' in resp.headers.get('Content-Type',''):
                       raw=css(resp.content.decode('utf-8-sig',errors='replace'),u,out).encode()
                   else:raw=resp.content
+                  if urlsplit(u).netloc=='upload.wikimedia.org':raw=raw.replace(b'<svg ',b'<svg fill="'+(b'#06c755' if 'LINE_logo' in u else b'#1877f2')+b'" ',1)
                   dest.parent.mkdir(parents=True,exist_ok=True)
                   dest.write_bytes(raw)
               return relative(out,cwd)
