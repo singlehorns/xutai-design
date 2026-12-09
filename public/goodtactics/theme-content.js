@@ -1,5 +1,12 @@
 /* Bind the original theme layout to the editable static catalog. */
 const catalog = window.siteContent;
+const mobileLogo = document.querySelector('header.phone .logo img');
+if (mobileLogo && !mobileLogo.getAttribute('src')) {
+  mobileLogo.src = catalog.logo;
+  mobileLogo.alt = catalog.site;
+  mobileLogo.hidden = false;
+  mobileLogo.style.objectFit = 'contain';
+}
 document.querySelectorAll('.mega-card').forEach((card,index) => {
   const item = catalog.home[index];
   if (!item) return;
