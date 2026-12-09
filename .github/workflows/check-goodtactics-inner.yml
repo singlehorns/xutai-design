@@ -200,8 +200,9 @@ jobs:
            }
            await page.goto(local+'gallery.html#cases');
            for(const label of await page.evaluate(()=>siteContent.categories)){
-              await page.locator('#case-filter a').getByText(label,{exact:true}).count();
-              await page.getByText(label,{exact:true}).filter({visible:true}).last().click();
+              
+              await page.locator('#case-filter').getByRole('link',{name:label,exact:true}).click();
+              await page.waitForFunction(label=>document.querySelector('#case-filter li.active')?.textContent.trim()===label,label);
               const total=await page.evaluate(c=>siteContent.cases.filter(w=>w.categories.includes(c)).length,label);
               for(let i=0;i<5&&await page.locator('.masonry-item').count()<total;i++){await page.locator('.loadmore-wrap').scrollIntoViewIfNeeded();await page.waitForTimeout(250)}
               assert.equal(await page.locator('.masonry-item').count(),total);
