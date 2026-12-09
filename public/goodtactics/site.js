@@ -74,6 +74,8 @@ function gallery(category) {
   cleanup=()=>{observer.disconnect();window.removeEventListener('resize',layout)};
 }
 function render(){
+  const requested=location.hash.slice(1);
+  if(['home','about','service'].includes(requested)){ location.replace((requested==='home'?'index':requested)+'.html'); return; }
   cleanup(); cleanup=()=>{}; page.replaceChildren();
   const [route,id]=location.hash.slice(1).split('/').map(decodeURIComponent);
   if(route==='cases') gallery(id||'');

@@ -1,0 +1,15 @@
+.pc-banner {
+  display: block;
+}
+.mobile-banner {
+  display: none;
+}
+@media (max-width: 768px) {
+  .pc-banner {
+    display: none;
+  }
+  .mobile-banner {
+    display: block;
+  }
+}
+
