@@ -1,0 +1,201 @@
+name: Restore and compare original Goodtactics theme
+on:
+  push:
+    branches: [fix/goodtactics-original-theme]
+    paths: ['.github/workflows/restore-goodtactics.yml']
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capture source styles, scripts and media
+        run: |
+          python -m pip install --quiet requests lxml
+          cat > /tmp/restore.py <<'PY'
+          from pathlib import Path
+          from urllib.parse import urljoin,urlsplit,unquote
+          from concurrent.futures import ThreadPoolExecutor
+          from threading import Lock
+          from lxml import html,etree
+          import requests,re,os,time,json,hashlib
+          root=Path('public/goodtactics')
+          origin='https://wordpress-1667820-6653839.cloudwaysapps.com/'
+          host=urlsplit(origin).netloc
+          cache={}
+          guard=Lock()
+          miss=set()
+          def fetch(u):
+              for attempt in range(3):
+                  try:
+                      r=requests.get(u,timeout=40)
+                      if r.status_code in (404,410):return None
+                      r.raise_for_status()
+                      return r
+                  except requests.RequestException:
+                      if attempt==2:raise
+                      time.sleep(attempt+1)
+          def path_for(u):
+              path=unquote(urlsplit(u).path)
+              if '/themes/tingtheme/images/' in path and (root/'images'/Path(path).name).is_file():
+                  return 'images/'+Path(path).name
+              if '/themes/tingtheme/' in path:return 'theme/'+path.split('/themes/tingtheme/')[1]
+              return 'theme/vendor/'+hashlib.sha1(u.encode()).hexdigest()[:9]+'-'+(Path(path).name or 'asset')
+          def relative(p,cwd):
+              return os.path.relpath(root/p,(root/cwd).parent)
+          def asset(ref,base,cwd):
+              if not ref or ref.startswith(('data:','#','blob:')):return ref
+              u=urljoin(base,ref)
+              if urlsplit(u).netloc not in [host,'upload.wikimedia.org','fonts.googleapis.com','fonts.gstatic.com']:return u
+              u=u.split('#')[0]
+              out=path_for(u)
+              if not (root/out).is_file():
+                  with guard:
+                      if u in cache: resp=cache[u]
+                      else:resp='fetch'
+                  if resp=='fetch':
+                      resp=fetch(u)
+                      with guard:cache[u]=resp
+                  if resp is None:
+                      miss.add(u)
+                      return ''
+                  dest=root/out
+                  if out.endswith('.css') or 'text/css' in resp.headers.get('Content-Type',''):
+                      raw=css(resp.content.decode('utf-8-sig',errors='replace'),u,out).encode()
+                  else:raw=resp.content
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  dest.write_bytes(raw)
+              return relative(out,cwd)
+          def css(s,base,cwd):
+              def sub(m):
+                  ref=m[2].strip()
+                  return 'url("'+asset(ref,base,cwd)+'")' if ref else 'none'
+              return re.sub(r'url\(\s*(["\']?)([^)]*?)\1\s*\)',sub,re.sub(r'/\*.*?\*/','',s,flags=re.S),flags=re.I)
+          def capture(name,path):
+              dest=name+'.html'
+              url=urljoin(origin,path)
+              d=html.fromstring(fetch(url).content.decode('utf-8-sig'))
+              for node in d.xpath('//script'):
+                  src=node.get('src',''); body=node.text or ''
+                  if (src and ('/themes/tingtheme/js/' in src or '/wp-includes/js/' in src)) or '.bannerImg' in body:continue
+                  node.drop_tree()
+              for n in d.xpath('//comment()'):n.getparent().remove(n)
+              for a in d.xpath('//a[@href]'):
+                  href=a.get('href');parsed=urlsplit(urljoin(url,href))
+                  if parsed.netloc==host:
+                      key=parsed.path.strip('/').lower()
+                      a.set('href',{'':'index.html','about':'about.html','service':'service.html','cases':'gallery.html#cases','work':'gallery.html#cases','contact':'gallery.html#contact'}.get(key,'index.html'))
+                  if '你的LINEID' in unquote(href):a.set('href','https://line.me/ti/p/@386faedp')
+                  if href.startswith('mailto:') or 'email-protection' in href:a.set('href','mailto:goodtactics202201@gmail.com')
+              todo=[]
+              for n in d.xpath('//link[@href]|//img[@src]|//script[@src]'):
+                  attr='href' if n.tag=='link' else 'src'
+                  if n.tag=='link' and n.get('rel','') not in ('stylesheet','icon','shortcut icon'):
+                      n.drop_tree();continue
+                  todo.append((n,attr))
+              def transform(item):
+                  n,attr=item
+                  return asset(n.get(attr),url,dest)
+              with ThreadPoolExecutor(8) as pool: replacements=list(pool.map(transform,todo))
+              for (n,attr),v in zip(todo,replacements):
+                  if v:n.set(attr,v)
+                  elif n.tag=='img':n.attrib.pop(attr,None);n.set('hidden','hidden')
+                  else:n.drop_tree()
+              for n in d.xpath('//style'):n.text=css(n.text or '',url,dest)
+              for n in d.xpath('//*[@style]'):n.set('style',css(n.get('style'),url,dest))
+              for n in d.xpath('//*[@data-cfemail]'):n.text='goodtactics202201@gmail.com';n.attrib.pop('data-cfemail')
+              for n in d.xpath('//title'):n.text={'index':'善策整合行銷','about':'關於善策','service':'服務項目'}[name]
+              if name=='index':
+                  # Keep saved hash links working.
+                  e=etree.Element('script');e.text="const route=location.hash.slice(1).split('/')[0];if(['cases','case','contact'].includes(route))location.replace('gallery.html'+location.hash);if(['about','service'].includes(route))location.replace(route+'.html');";d.find('head').insert(0,e)
+              for src in ['content.js','theme-content.js']:
+                  e=etree.SubElement(d.find('body'),'script',src=src);e.text=''
+              (root/dest).write_bytes(html.tostring(d,encoding='utf-8',doctype='<!doctype html>'))
+          (root/'gallery.html').write_bytes((root/'index.html').read_bytes())
+          for name,path in [('index',''),('about','about/'),('service','service/')]:capture(name,path)
+          print('Missing source assets:',sorted(miss),flush=True)
+          s=(root/'site.js').read_text()
+          s=s.replace("function render(){","function render(){\n  const requested=location.hash.slice(1);\n  if(['home','about','service'].includes(requested)){ location.replace((requested==='home'?'index':requested)+'.html'); return; }")
+          (root/'site.js').write_text(s)
+          PY
+          python /tmp/restore.py
+          cat > public/goodtactics/theme-content.js <<'JS'
+          /* Bind the original theme layout to the editable static catalog. */
+          const catalog = window.siteContent;
+          document.querySelectorAll('.mega-card').forEach((card,index) => {
+            const item = catalog.home[index];
+            if (!item) return;
+            card.querySelector('.overlay h2').textContent = item.label;
+            card.querySelector('.overlay p').textContent = item.title;
+            card.querySelector('.card-content p').textContent = item.description;
+            card.querySelector('.card-image').style.backgroundImage = 'url("' + item.image + '")';
+          });
+          const overview = document.querySelector('.overview-block .content');
+          if (overview && overview.textContent.replace(/\s+/g,'') !== catalog.about.replace(/\s+/g,'')) overview.textContent = catalog.about;
+          document.querySelectorAll('.service-text').forEach((block,index) => {
+            const item = catalog.services[index];
+            if (!item) return;
+            block.querySelector('.service-title').textContent = item.title;
+            block.querySelector('.service-desc').textContent = item.intro;
+            block.querySelector('.service-body').textContent = item.body;
+          });
+          document.querySelectorAll('.about-gallery-item img').forEach((img,index) => {
+            if (catalog.studioImages[index]) img.src = catalog.studioImages[index];
+          });
+          const branding = document.querySelector('.about-block');
+          if (branding) {
+            branding.querySelector('.tw').textContent = catalog.branding.title;
+            const [line,...rest] = catalog.branding.text.split('\n');
+            branding.querySelector('.about-bold-title').textContent = line;
+            const body = branding.querySelector('.about-text');
+            if(body.textContent.replace(/\s+/g,'') !== rest.join('').replace(/\s+/g,'')){
+              body.replaceChildren();
+              rest.forEach((s,i)=>{ if(i) body.append(document.createElement('br')); body.append(s); });
+            }
+          }
+          JS
+      - name: Compare mobile and desktop rendering with the live original
+        run: |
+          cd "$RUNNER_TEMP"
+          npm install --silent playwright-core
+          cat > compare.cjs <<'JS'
+          const {chromium}=require('playwright-core');
+          (async()=>{
+          const browser=await chromium.launch({channel:'chrome',args:['--no-sandbox']});
+          const base='http://localhost:8135/';
+          const orig='https://wordpress-1667820-6653839.cloudwaysapps.com/';
+          for(const width of [1440,390]){
+            const ctx=await browser.newContext({viewport:{width,height:900},ignoreHTTPSErrors:true});
+            const old=await ctx.newPage(), page=await ctx.newPage();
+            const errors=[];
+            page.on('pageerror',e=>errors.push(e.message));
+            await page.route('**/*',route=>route.request().url().startsWith(base)||route.request().url().startsWith('data:')?route.continue():route.abort());
+            await Promise.all([old.goto(orig,{waitUntil:'domcontentloaded'}),page.goto(base)]);
+            await old.waitForLoadState('load',{timeout:45000}).catch(()=>{});
+            for(const selector of ['.marquee__inner','.mega-card','.about-block','footer']){
+              const props=async p=>p.locator(selector).first().evaluate(n=>{const s=getComputedStyle(n),r=n.getBoundingClientRect();return {w:Math.round(r.width),y:Math.round(r.y),display:s.display,anim:s.animationName}});
+              const a=await props(old),b=await props(page);
+              console.log(width,selector,JSON.stringify(a),JSON.stringify(b));
+              if(a.display!==b.display||a.anim!==b.anim||Math.abs(a.w-b.w)>4)throw Error('Layout mismatch '+selector);
+            }
+            const missing=await page.locator('img[src]').evaluateAll(ns=>ns.filter(n=>!n.naturalWidth).map(n=>n.src));
+            if(missing.length)throw Error('Undecoded local images '+missing);
+            for(const el of await page.locator('.card-image,.about-block').all()){
+              const urls=await el.evaluate(n=>getComputedStyle(n).backgroundImage);
+              if(urls.includes('url(')) await page.evaluate(async s=>{const img=new Image();img.src=s.match(/url\("?(.*?)"?\)/)[1];await img.decode()},urls);
+            }
+            if(errors.length)throw Error(errors.join('; '));
+            await page.goto(base+'#cases');await page.locator('.wall img').first().waitFor();
+            await ctx.close();
+          }
+          await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          python -m http.server 8135 --directory "$GITHUB_WORKSPACE/public/goodtactics" >/tmp/gt-server.log 2>&1 &
+          node compare.cjs
+      - name: Save verified theme
+        run: |
+          git add public/goodtactics
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Restore original Goodtactics theme, interactions and responsive imagery'
+          git push origin HEAD:fix/goodtactics-original-theme
