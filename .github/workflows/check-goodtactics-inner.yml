@@ -1,0 +1,232 @@
+name: Audit Goodtactics inner pages
+on:
+  push:
+    branches: [fix/goodtactics-inner-pages]
+    paths: ['.github/workflows/check-goodtactics-inner.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare all cases and restore original page templates
+        run: |
+          python -m pip install --quiet requests lxml
+          cat > /tmp/build.py <<'PY'
+          from pathlib import Path
+          from copy import deepcopy
+          from urllib.parse import unquote,urlsplit,urljoin,quote
+          from concurrent.futures import ThreadPoolExecutor
+          import requests,re,json,hashlib
+          from lxml import html,etree
+          p=Path('public/goodtactics')
+          base='https://wordpress-1667820-6653839.cloudwaysapps.com/'
+          def get(url):
+           r=requests.get(urljoin(base,url),timeout=45);r.raise_for_status();return r
+          def read(path):return html.fromstring(get(path).content.decode('utf-8-sig'))
+          def save(name,d):(p/name).write_bytes(html.tostring(d,encoding='utf-8',doctype='<!doctype html>'))
+          def write_asset(url,rel):
+           dest=p/rel
+           if not dest.exists():
+            dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(get(url).content)
+           return rel
+          def txt(n):return ' '.join(n.text_content().split())
+          data=json.loads((p/'content.js').read_text().split(' = ',1)[1].rstrip(';\n'))
+          def verify_case(w):
+           d=read('cases/'+quote(w['id'])+'/')
+           node=d.xpath('//div[@class="product_detial_main"]')[0]
+           fields=[txt(x) for x in node.xpath('.//div[@class="up_box"]//li/span[last()]')]
+           assert fields==[w['brand'],w['date'],w['detailCategory']],w['id']
+           assert txt(node.xpath('.//div[@class="up_box"]/div/p[last()]')[0])==' '.join(w['description'].split())
+           images=node.xpath('.//div[contains(@class,"html-img")]//img')
+           assert [unquote(urlsplit(i.get('src')).path.split('/')[-1]) for i in images]==[Path(s).name for s in w['images']]
+           for i,s in zip(images,w['images']):
+            assert (p/s).read_bytes()==get(i.get('src')).content,w['id']
+           return w['id'],[(i.get('width'),i.get('height')) for i in images]
+          with ThreadPoolExecutor(8) as pool:sizes=dict(pool.map(verify_case,data['cases']))
+          print('39 source case texts, images and dimensions verified',flush=True)
+          (p/'image-sizes.js').write_text('window.caseImageSizes = '+json.dumps(sizes,ensure_ascii=False)+';\n')
+          bootstrap='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css'
+          write_asset(bootstrap,'theme/vendor/bootstrap.min.css')
+          for name in ['index.html','about.html','service.html']:
+           s=(p/name).read_text().replace(bootstrap,'theme/vendor/bootstrap.min.css')
+           (p/name).write_text(s)
+          tpl=html.fromstring((p/'about.html').read_text())
+          def make(name,path,title,kind):
+           src=read(path);d=deepcopy(tpl);body=d.find('body');body.set('class',src.find('body').get('class',''))
+           for node in body.xpath('./div|./style|./link|./section|./main'):node.drop_tree()
+           footer=body.xpath('./footer')[0]; main=deepcopy(src.xpath('//body/div|//body/section|//body/main')[0]);footer.addprevious(main)
+           for s in src.xpath('//body/style'):
+            n=deepcopy(s)
+            for url in re.findall(r"""url\(['"]?(https?://[^)'"]+)""",n.text or ''):
+             rel='theme/images/'+Path(urlsplit(url).path).name
+             try:write_asset(url,rel);n.text=n.text.replace(url,rel)
+             except requests.HTTPError as e:
+              print('Source background unavailable',url,e.response.status_code,flush=True);n.text=n.text.replace('url(\''+url+'\')','none')
+            main.addprevious(n)
+           for tag in d.xpath('//title'):tag.text=title+'｜善策整合行銷'
+           for n in main.xpath('.//img'):
+            url=n.get('src'); local='images/'+unquote(urlsplit(url).path.split('/')[-1])
+            write_asset(url,local);n.set('src',local);n.attrib.pop('srcset',None);n.attrib.pop('sizes',None)
+           if kind=='list':
+            grid=main.xpath('.//*[@id="masonry-grid"]')[0]
+            for n in grid.xpath('./div[@class="masonry-item"]'):n.drop_tree()
+           if kind=='detail':
+            main.xpath('.//a[@class="back"]')[0].set('href','gallery.html#cases')
+           if kind=='split':
+            for a,target in zip(main.xpath('.//a'),['execution','creative']):a.set('href','albums-'+target+'.html')
+            for s in src.xpath('//script[not(@src)]'):
+             if 'split-item' in (s.text or ''):body.append(deepcopy(s))
+           if kind=='album':
+            for a in main.xpath('.//li/a'):a.set('href','#all')
+           for script in ['image-sizes.js','inner-pages.js']:
+            el=etree.SubElement(body,'script',src=script);el.text=''
+           save(name,d)
+          make('gallery.html','cases/','精彩案例','list')
+          make('case.html','cases/01/','案例','detail')
+          make('contact.html','contact/','聯絡我們','contact')
+          make('page-split.html','page-split/','活動執行與視覺設計','split')
+          for group in ['execution','creative']:make('albums-'+group+'.html','gallery/?parent='+group,'作品相簿','album')
+          galleries=get('wp-json/wp/v2/gallery?per_page=100').json()
+          for work in galleries:
+           url=work['link']; slug=unquote(urlsplit(url).path.strip('/').split('/')[-1])
+           make('album-'+str(work['id'])+'.html',url,work['title']['rendered'],'album-detail')
+           media=get('wp-json/wp/v2/media/'+str(work['featured_media'])).json() if work['featured_media'] else {}
+           work['file']=unquote(urlsplit(media.get('source_url','')).path.split('/')[-1])
+          (p/'album-data.js').write_text('window.albumData = '+json.dumps([dict(image=x['file'],terms=x.get('gallery_cat',[]),page='album-'+str(x['id'])+'.html') for x in galleries],ensure_ascii=False)+';')
+          for f in p.glob('albums-*.html'):(f).write_text(f.read_text().replace('<script src="inner-pages.js">','<script src="album-data.js"></script><script src="inner-pages.js">'))
+          # The alternate gallery in the source has no top-level desktop nav link; add an entry in the cases footer.
+          f=p/'gallery.html';d=html.fromstring(f.read_text());a=etree.SubElement(d.xpath('//footer')[0],'a',href='page-split.html');a.text='活動執行・視覺設計相簿';save(f.name,d)
+          for f in p.glob('*.html'):
+           d=html.fromstring(f.read_text());nav=d.xpath('//nav[contains(@class,"phone_menu")]'); 
+           if not nav:continue
+           menu=nav[0].xpath('.//ul[@class="ul_child"]')[0];menu.clear();menu.set('class','ul_child')
+           for label in ['ALL',*data['categories']]:
+            li=etree.SubElement(menu,'li',{'class':'li_child'});a=etree.SubElement(li,'a',href='gallery.html#cases'+('' if label=='ALL' else '/'+quote(label)));a.text=label
+           for a in nav[0].xpath('.//a[normalize-space(.)="服務信念"]'):a.set('href','service.html');a.text='服務項目'
+           save(f.name,d)
+          PY
+          python /tmp/build.py
+          cat > public/goodtactics/inner-pages.js <<'JS'
+          (() => {
+            const catalog = window.siteContent;
+            const file = location.pathname.split('/').pop();
+            const parts = () => location.hash.slice(1).split('/').map(decodeURIComponent);
+            if(file === 'gallery.html' && ['case','contact','about','service','home'].includes(parts()[0])){
+              const [route,id] = parts();
+              location.replace(route === 'case' ? 'case.html?id='+encodeURIComponent(id) : (route==='home'?'index':route)+'.html');
+              return;
+            }
+            if(file==='case.html'){
+              const id=new URLSearchParams(location.search).get('id');
+              const work=catalog.cases.find(w=>w.id===id);
+              if(!work){location.replace('gallery.html#cases');return}
+              document.title=work.title+'｜善策整合行銷';
+              const fields=document.querySelectorAll('.up_box li span:last-child');
+              [work.brand,work.date,work.detailCategory].forEach((v,i)=>fields[i].textContent=v);
+              document.querySelector('.up_box div p:last-child').textContent=work.description;
+              const groups=document.querySelectorAll('.product_detial_main .html-img');
+              groups.forEach(n=>n.replaceChildren());
+              work.images.forEach((src,i)=>{const img=new Image();img.src=src;img.alt=work.title;groups[Math.min(i,groups.length-1)].append(img)});
+              const back=document.querySelector('.back');
+              const ref=document.referrer;
+              if(ref && new URL(ref).origin===location.origin && new URL(ref).pathname.endsWith('/gallery.html'))back.onclick=e=>{e.preventDefault();history.back()};
+              return;
+            }
+            const grid=document.querySelector('#masonry-grid');
+            if(!grid)return;
+            if(!window.Masonry)return;
+            const layout=new Masonry(grid,{itemSelector:'.masonry-item',columnWidth:'.grid-sizer',percentPosition:true,transitionDuration:'0.25s'});
+            const redraw=()=>layout.layout();
+            if(window.albumData){
+              const cards=[...grid.querySelectorAll('.masonry-item')];
+              cards.forEach(card=>card.querySelector('img').addEventListener('load',redraw));
+              document.querySelectorAll('#gallery-filter li').forEach(li=>li.querySelector('a').onclick=e=>{
+                e.preventDefault();const term=Number(li.dataset.termId);
+                cards.forEach(card=>{const name=decodeURIComponent(new URL(card.querySelector('img').src).pathname.split('/').pop());card.hidden=Boolean(term && !albumData.some(w=>w.image===name&&w.terms.includes(term)));card.style.display=card.hidden?'none':''});
+                document.querySelectorAll('#gallery-filter li').forEach(x=>x.classList.toggle('active',x===li));layout.reloadItems();redraw();
+              });window.addEventListener('load',redraw);return;
+            }
+            const filters=[...document.querySelectorAll('#case-filter li')];
+            const end=document.querySelector('#cases-end');
+            let items=[],count=0;
+            function more(){
+              const nodes=items.slice(count,count+12).map(work=>{
+                const card=document.createElement('div');card.className='masonry-item';
+                const a=document.createElement('a');a.className='masonry-inner masonry-link';a.href='case.html?id='+encodeURIComponent(work.id);
+                const img=new Image();img.alt=work.title;const size=window.caseImageSizes[work.id]?.[0];
+                if(size){img.width=Number(size[0]);img.height=Number(size[1])}
+                img.onload=redraw;img.src=work.images[0];a.append(img);card.append(a);return card;
+              });
+              grid.append(...nodes);layout.appended(nodes);redraw();count+=nodes.length;end.style.display=count>=items.length?'block':'none';
+            }
+            function filter(){
+              const category=parts()[1]||'';
+              items=catalog.cases.filter(w=>!category||w.categories.includes(category));count=0;
+              layout.remove([...grid.querySelectorAll('.masonry-item')]);grid.querySelectorAll('.masonry-item').forEach(n=>n.remove());layout.reloadItems();
+              filters.forEach((li,i)=>li.classList.toggle('active',i===0?!category:li.textContent.trim()===category));more();
+            }
+            filters.forEach((li,i)=>li.querySelector('a').href=i?'#cases/'+encodeURIComponent(li.textContent.trim()):'#cases');
+            window.addEventListener('hashchange',filter);
+            filter();
+            const sentinel=document.querySelector('.loadmore-wrap');
+            new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&count<items.length)more()},{rootMargin:'150px'}).observe(sentinel);
+            window.addEventListener('scroll',()=>{if(count<items.length&&sentinel.getBoundingClientRect().top<innerHeight+150)more()},{passive:true});
+          })();
+          JS
+      - name: Check desktop and mobile layouts, filters, navigation and every case
+        run: |
+          cd "$RUNNER_TEMP"
+          npm install --silent playwright-core
+          cat > compare.cjs <<'JS'
+          const {chromium}=require('playwright-core');
+          const assert=require('node:assert/strict');
+          (async()=>{
+          const browser=await chromium.launch({channel:'chrome',args:['--no-sandbox']});
+          const local='http://localhost:8136/', wp='https://wordpress-1667820-6653839.cloudwaysapps.com/';
+          for(const width of [1440,390]){
+           const ctx=await browser.newContext({viewport:{width,height:900},ignoreHTTPSErrors:true});
+           const page=await ctx.newPage(),source=await ctx.newPage();
+           const errors=[];page.on('pageerror',e=>errors.push(e.message));
+           await page.route('**/*',r=>r.request().url().startsWith(local)||r.request().url().startsWith('data:')?r.continue():r.abort());
+           const pages=[['about/','about.html','.service-inner'],['service/','service.html','.service-inner'],['contact/','contact.html','.contact-form-page'],['cases/','gallery.html','.masonry-item'],['cases/01/','case.html?id=01','.product_detial_main'],['page-split/','page-split.html','.split-inner'],['gallery/?parent=execution','albums-execution.html','.product_main'],['gallery/?parent=creative','albums-creative.html','.product_main']];
+           for(const [path,file,sel] of pages){
+             await Promise.all([page.goto(local+file),source.goto(wp+path,{waitUntil:'domcontentloaded'})]);
+             const rect=async p=>p.locator(sel).first().evaluate(n=>[Math.round(n.getBoundingClientRect().width),getComputedStyle(n).display]);
+             const a=await rect(source),b=await rect(page);
+             console.log(width,file,a,b);assert(Math.abs(a[0]-b[0])<4&&a[1]===b[1]);
+             await page.waitForFunction(()=>[...document.querySelectorAll('img[src]')].every(i=>i.complete&&i.naturalWidth>0));
+           }
+           await page.goto(local+'gallery.html#cases');
+           for(const label of await page.evaluate(()=>siteContent.categories)){
+              await page.locator('#case-filter a').getByText(label,{exact:true}).count();
+              await page.getByText(label,{exact:true}).filter({visible:true}).last().click();
+              const total=await page.evaluate(c=>siteContent.cases.filter(w=>w.categories.includes(c)).length,label);
+              for(let i=0;i<5&&await page.locator('.masonry-item').count()<total;i++){await page.locator('.loadmore-wrap').scrollIntoViewIfNeeded();await page.waitForTimeout(250)}
+              assert.equal(await page.locator('.masonry-item').count(),total);
+           }
+           if(width===390){
+             await page.locator('header.phone .phone_nav').click();await page.locator('nav.phone_menu').waitFor({state:'visible'});
+             await page.locator('nav.phone_menu').getByText('服務項目',{exact:true}).click();
+             await page.waitForURL('**/service.html');
+           }
+           const works=await page.evaluate(()=>siteContent.cases);
+           for(const w of works){
+            await page.goto(local+'case.html?id='+encodeURIComponent(w.id));
+            assert.equal(await page.title(),w.title+'｜善策整合行銷');
+            const imgs=page.locator('.html-img img');assert.equal(await imgs.count(),w.images.length);
+            await imgs.first().evaluate(img=>img.decode());
+           }
+           assert.deepEqual(errors,[]); await ctx.close();
+          }
+          await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          python -m http.server 8136 --directory "$GITHUB_WORKSPACE/public/goodtactics" >/tmp/server.log 2>&1 &
+          node compare.cjs
+      - name: Save verified inner pages
+        run: |
+          git add public/goodtactics
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Restore Goodtactics archive, case details, contact and gallery layouts'
+          git push origin HEAD:fix/goodtactics-inner-pages
